@@ -1,0 +1,12 @@
+# Environnement Python
+env/
+.env/
+__pycache__/
+
+# Fichiers binaires ou générés
+*.pkl
+*.json
+*.pyc
+
+# PDFs et autres documents lourds (optionnel)
+*.pdf

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Assistant JESA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom right, #f7f9fc, #e6ecf5);
+            margin: 0;
+            padding: 0;
+            animation: fadeIn 1.2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .navbar {
+            background-color: #16355c;
+            color: white;
+            padding: 15px 30px;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .logo {
+            width: 180px;
+            margin-bottom: 20px;
+            transition: transform 0.4s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: #16355c;
+            font-size: 32px;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        p {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background-color: #16355c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: #1e4b84;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .section {
+            padding: 80px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .section.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .section-text {
+            max-width: 500px;
+        }
+
+        .section-text h2 {
+            color: #16355c;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .section-text p {
+            color: #444;
+            font-size: 17px;
+        }
+
+        .section-img img {
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            width: 280px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            margin: 60px auto;
+            max-width: 700px;
+        }
+
+        footer {
+            margin-top: 100px;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        .scroll-down {
+            margin-top: 60px;
+            font-size: 30px;
+            color: #16355c;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">Assistant Documentaire JESA</div>
+
+    <div class="container">
+        <img src="jesa.png" alt="Logo JESA" class="logo">
+        <h1>Bienvenue sur l'Assistant Documentaire de JESA</h1>
+        <p>Accédez à votre assistant intelligent pour interroger la base documentaire (PME2, rapports, etc.).</p>
+        <button onclick="openAssistant()">Lancer l'assistant</button>
+        <div class="scroll-down">⬇</div>
+    </div>
+
+    <!-- À propos : Texte gauche / Image droite -->
+    <div class="section">
+        <div class="section-text">
+            <h2>Qu'est-ce que l'Assistant JESA ?</h2>
+            <p>
+                Cet assistant intelligent vous permet d’interroger la base documentaire de JESA 
+                en langage naturel. Il simplifie l’accès aux documents techniques, aux rapports 
+                et aux fichiers internes pour tous les collaborateurs.
+            </p>
+        </div>
+        <div class="section-img">
+            <img src="jesa.png" alt="Assistant Image">
+        </div>
+    </div>
+
+    <!-- Fonctionnalités : cartes horizontalement -->
+    <div class="section" style="flex-direction: column;">
+        <h2 style="text-align:center; color:#16355c;">Fonctionnalités principales</h2>
+        <div class="cards">
+            <div class="card">
+                <h3 style="color:#16355c;">🔍 Recherche documentaire</h3>
+                <p>Posez vos questions pour obtenir les bonnes infos en quelques secondes.</p>
+            </div>
+            <div class="card">
+                <h3 style="color:#16355c;">📁 Accès direct</h3>
+                <p>Accédez à vos rapports, fiches techniques et notes internes via l’IA.</p>
+            </div>
+            <div class="card">
+                <h3 style="color:#16355c;">⏱ Gain de temps</h3>
+                <p>Ne perdez plus de temps à chercher dans les dossiers ou SharePoint.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Citation : centrée -->
+    <div class="quote">
+        “L'information bien structurée est la clé d'une organisation performante.”<br>
+        <span style="color:#16355c;">— JESA</span>
+    </div>
+
+    <!-- Contact : texte gauche / bouton droite -->
+    <div class="section reverse">
+        <div class="section-text">
+            <h2>Un retour ou une demande ?</h2>
+            <p>
+                Vous souhaitez suggérer une amélioration, signaler un bug ou demander une nouvelle fonctionnalité ?
+                Notre équipe vous écoute.
+            </p>
+        </div>
+        <div class="section-img">
+            <a href="mailto:support@jesa.ma">
+                <button>Contacter le support</button>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Yasmine Laanaya JESA - Tous droits réservés.
+    </footer>
+
+    <script>
+        function openAssistant() {
+            window.open("http://localhost:8000/"); // Lancer l’assistant (Chainlit)
+        }
+    </script>
+</body>
+</html>

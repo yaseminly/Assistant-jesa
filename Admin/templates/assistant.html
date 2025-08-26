@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assistant</title>
+  <style>
+    /* Reset basique */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      font-weight: 600;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: #222;
+    }
+
+    button {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      min-width: 220px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+      box-shadow: 0 8px 16px rgba(0, 86, 179, 0.5);
+    }
+
+    button:active {
+      transform: scale(0.97);
+      box-shadow: 0 4px 8px rgba(0, 86, 179, 0.6);
+    }
+
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 1.6rem;
+      }
+      button {
+        padding: 12px 30px;
+        font-size: 1rem;
+        min-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>Bienvenue {{ username }}</h2>
+ <button onclick="window.open('http://127.0.0.1:8000', '_blank')">Ouvrir l'assistant Chainlit</button>
+
+
+</body>
+</html>
